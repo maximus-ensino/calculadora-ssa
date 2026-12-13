@@ -4,4 +4,4 @@ Site que calcula a nota do SSA 1 e do SSA 2 da UPE (triênio 2025/2027) a partir
 
 As regras de pontuação seguem o Manual do SSA 2 (itens 12 e 13 e Anexo VI).
 
-Publicado com GitHub Pages: https://maximus-ensino.github.io/
+Publicado com GitHub Pages: https://maximus-ensino.github.io/calculadora-ssa/

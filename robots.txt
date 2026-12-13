@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://maximus-ensino.github.io/sitemap.xml
+Sitemap: https://maximus-ensino.github.io/calculadora-ssa/sitemap.xml
