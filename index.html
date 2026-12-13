@@ -435,8 +435,12 @@
     ssa3:{ media:'', red:'' }, meta:'', tab:'ssa1'
   });
   let state;
-  try { state = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY)||'{}')); } catch(e){ state = defaults(); }
-  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
+  // Cada aba guarda a própria conta (sessionStorage): duas pessoas no mesmo
+  // computador ou em abas diferentes não mexem nos números uma da outra,
+  // e tudo se apaga quando a aba é fechada.
+  try { localStorage.removeItem(KEY); } catch(e){}
+  try { state = Object.assign(defaults(), JSON.parse(sessionStorage.getItem(KEY)||'{}')); } catch(e){ state = defaults(); }
+  const save = () => { try{ sessionStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
 
   /* ---------- Cálculo (em centésimos, para evitar erro de ponto flutuante) ---------- */
   // Valor-base por questão = 100/n truncado em 2 casas; a 1ª questão acertada fecha os 100 pontos.
