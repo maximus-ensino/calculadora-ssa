@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora SSA UPE: nota do SSA 1 e SSA 2 | Maximus Centro de Ensino</title>
+<meta name="description" content="Calcule grátis sua nota do SSA 1 e do SSA 2 da UPE a partir dos acertos na prova oficial. Veja os pontos por área, o escore final com pesos 3, 3 e 4 e quanto você precisa tirar no SSA 3. Feito pela Maximus Centro de Ensino.">
+<meta name="keywords" content="calculadora SSA, nota SSA UPE, SSA 1, SSA 2, SSA 3, Sistema Seriado de Avaliação, UPE, escore SSA, Maximus Centro de Ensino">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1E40C8">
+<link rel="canonical" href="https://thiagosantos-tech.github.io/calculadora-ssa/">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Maximus Centro de Ensino">
+<meta property="og:title" content="Calculadora SSA UPE: descubra sua nota do SSA 1 e SSA 2">
+<meta property="og:description" content="Digite seus acertos em cada área e veja na hora sua nota, o escore final e quanto precisa no SSA 3.">
+<meta property="og:url" content="https://thiagosantos-tech.github.io/calculadora-ssa/">
+<meta property="og:image" content="https://thiagosantos-tech.github.io/calculadora-ssa/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora SSA UPE","url":"https://thiagosantos-tech.github.io/calculadora-ssa/","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":"pt-BR","description":"Calculadora da nota do SSA 1 e SSA 2 da Universidade de Pernambuco (UPE) a partir da quantidade de acertos, com simulação do escore final.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"publisher":{"@type":"EducationalOrganization","name":"Maximus Centro de Ensino"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --royal:#1E40C8;
+    --royal-2:#2B55E6;
+    --royal-dark:#132C8F;
+    --navy:#0F1733;
+    --orange:#FF7A1A;
+    --orange-2:#FF9A3C;
+    --orange-soft:#FFF1E6;
+    --white:#FFFFFF;
+    --bg:#F3F6FD;
+    --line:#DCE3F5;
+    --muted:#5B6685;
+    --radius:18px;
+    --shadow:0 10px 30px -12px rgba(19,44,143,.28);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--navy);
+    -webkit-font-smoothing:antialiased;
+  }
+  /* ---------- HEADER ---------- */
+  header{
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--royal-dark) 0%,var(--royal) 55%,var(--royal-2) 100%);
+    color:var(--white);
+    padding:28px 20px 92px;
+  }
+  header::before,header::after{
+    content:"";position:absolute;border-radius:50%;pointer-events:none;
+  }
+  header::before{width:420px;height:420px;right:-120px;top:-180px;background:rgba(255,255,255,.07)}
+  header::after{width:260px;height:260px;left:-90px;bottom:-150px;background:rgba(255,122,26,.25)}
+  .wrap{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .logo{height:46px;width:auto;display:block}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+    padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.2px;
+  }
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--orange);display:inline-block}
+  .hero{margin-top:34px;max-width:720px}
+  .hero h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.5px}
+  .hero h1 span{color:var(--orange-2)}
+  .hero p{margin:0;font-size:17px;opacity:.9;line-height:1.5}
+
+  /* ---------- TABS ---------- */
+  main{margin-top:-64px;padding:0 16px 60px}
+  .tabs{
+    display:flex;gap:6px;background:var(--white);padding:6px;border-radius:16px;
+    box-shadow:var(--shadow);width:max-content;max-width:100%;overflow-x:auto;
+  }
+  .tab{
+    border:0;background:transparent;font:inherit;font-weight:600;font-size:15px;color:var(--muted);
+    padding:11px 20px;border-radius:12px;cursor:pointer;white-space:nowrap;transition:.2s;
+  }
+  .tab:hover{color:var(--royal)}
+  .tab.active{background:var(--royal);color:var(--white);box-shadow:0 6px 16px -6px rgba(30,64,200,.6)}
+  .tab.active .dot{background:var(--orange)}
+  .tab .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--line);margin-right:8px;vertical-align:middle}
+
+  .panel{display:none;margin-top:22px}
+  .panel.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .grid{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+  .card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+
+  /* ---------- DAY GROUPS ---------- */
+  .day{padding:20px 20px 8px}
+  .day + .day{border-top:1px dashed var(--line)}
+  .day-title{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--royal)}
+  .day-title b{white-space:nowrap;background:var(--orange);color:var(--white);border-radius:8px;padding:3px 9px;font-size:12px;letter-spacing:.5px}
+  .areas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+  @media (max-width:620px){.areas{grid-template-columns:1fr}}
+
+  .area{border:1px solid var(--line);border-radius:14px;padding:16px;background:linear-gradient(180deg,#FBFCFF, #fff);transition:border-color .2s}
+  .area:focus-within{border-color:var(--royal-2)}
+  .area-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .area-name{font-weight:700;font-size:16px;line-height:1.2}
+  .area-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .area-pts{
+    flex-shrink:0;text-align:right;font-weight:800;font-size:22px;color:var(--royal);line-height:1;
+  }
+  .area-pts small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:4px;letter-spacing:.3px}
+
+  .stepper{display:flex;align-items:center;gap:8px;margin-top:14px}
+  .stepper button{
+    width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--white);
+    font:inherit;font-size:22px;font-weight:600;color:var(--royal);cursor:pointer;flex-shrink:0;transition:.15s;
+  }
+  .stepper button:hover{background:var(--royal);color:var(--white);border-color:var(--royal)}
+  .stepper button:active{transform:scale(.94)}
+  .stepper input[type=number]{
+    width:100%;height:40px;border-radius:12px;border:1.5px solid var(--line);text-align:center;
+    font:inherit;font-size:19px;font-weight:700;color:var(--navy);background:var(--white);
+    -moz-appearance:textfield;appearance:textfield;
+  }
+  .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .stepper input:focus{outline:none;border-color:var(--royal-2);box-shadow:0 0 0 4px rgba(43,85,230,.15)}
+  .of{font-size:14px;color:var(--muted);white-space:nowrap;font-weight:500}
+
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;margin:16px 0 4px;
+    background:linear-gradient(90deg,var(--orange) 0%,var(--orange) var(--p,0%),#E7ECF8 var(--p,0%));
+    outline:none;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--white);
+    border:5px solid var(--royal);box-shadow:0 2px 8px rgba(19,44,143,.35);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:14px;height:14px;border-radius:50%;background:var(--white);border:5px solid var(--royal);
+  }
+
+  .area-foot{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:6px}
+  .area-foot b{color:var(--navy);font-weight:600}
+
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px;border-top:1px solid var(--line);align-items:center}
+  .btn{
+    border:0;font:inherit;font-weight:600;font-size:14px;border-radius:12px;padding:10px 16px;cursor:pointer;transition:.15s;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-ghost{background:var(--bg);color:var(--royal)}
+  .btn-ghost:hover{background:#E4EAFB}
+  .btn-orange{background:var(--orange);color:var(--white)}
+  .btn-orange:hover{background:#F06A0A}
+  .btn-royal{background:var(--royal);color:var(--white)}
+  .btn-royal:hover{background:var(--royal-dark)}
+  .spacer{flex:1}
+
+  /* ---------- RESULT ---------- */
+  .result{position:sticky;top:16px;overflow:hidden}
+  .result-top{
+    background:linear-gradient(160deg,var(--royal) 0%,var(--royal-dark) 100%);color:var(--white);
+    padding:22px 22px 26px;text-align:center;position:relative;overflow:hidden;
+  }
+  .result-top::after{content:"";position:absolute;right:-50px;bottom:-60px;width:160px;height:160px;border-radius:50%;background:rgba(255,122,26,.22)}
+  .result-label{font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:.85}
+  .gauge{position:relative;width:190px;height:190px;margin:14px auto 6px}
+  .gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .gauge .track{stroke:rgba(255,255,255,.15)}
+  .gauge .fill{stroke:var(--orange);transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1)}
+  .gauge-val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1}
+  .gauge-val strong{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1}
+  .gauge-val span{font-size:13px;opacity:.8;margin-top:6px}
+  .result-body{padding:18px 20px 20px}
+  .kv{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .kv:last-child{border-bottom:0}
+  .kv span{color:var(--muted)}
+  .kv b{font-weight:700}
+  .kv b.orange{color:var(--orange)}
+  .mini-bars{margin-top:10px;display:grid;gap:9px}
+  .mb-row{display:grid;grid-template-columns:88px 1fr 52px;gap:10px;align-items:center;font-size:13px}
+  .mb-row span{color:var(--muted)}
+  .mb-row em{font-style:normal;font-weight:700;text-align:right}
+  .mb-track{height:8px;background:#E7ECF8;border-radius:99px;overflow:hidden}
+  .mb-fill{height:100%;background:linear-gradient(90deg,var(--royal),var(--royal-2));border-radius:99px;transition:width .4s}
+
+  .note{
+    margin:16px 20px 20px;padding:12px 14px;border-radius:12px;background:var(--orange-soft);
+    color:#8A3E00;font-size:13px;line-height:1.5;border-left:4px solid var(--orange);
+  }
+  .note b{color:#6B2F00}
+
+  /* ---------- CONFIG (SSA1) ---------- */
+  details.cfg{margin:0 20px 16px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:13.5px;color:var(--muted)}
+  details.cfg summary{cursor:pointer;font-weight:600;color:var(--royal)}
+  .cfg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  @media (max-width:620px){.cfg-grid{grid-template-columns:1fr 1fr}}
+  .cfg-grid label{display:flex;flex-direction:column;gap:5px;font-size:12px}
+  .cfg-grid input{height:36px;border-radius:10px;border:1.5px solid var(--line);text-align:center;font:inherit;font-weight:700;font-size:15px}
+
+  /* ---------- ESCORE ---------- */
+  .score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:800px){.score-grid{grid-template-columns:1fr}}
+  .phase{padding:20px;position:relative;overflow:hidden}
+  .phase .tag{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+  .phase .big{font-size:38px;font-weight:800;color:var(--royal);margin:8px 0 2px;letter-spacing:-.5px}
+  .phase .w{display:inline-block;background:var(--orange-soft);color:#B24D00;font-weight:700;font-size:12px;border-radius:8px;padding:3px 9px}
+  .phase .contrib{font-size:13px;color:var(--muted);margin-top:10px}
+  .phase .contrib b{color:var(--navy)}
+  .phase.p3{background:linear-gradient(160deg,#FFF7F0,#fff)}
+  .phase label.inp{display:block;font-size:13px;color:var(--muted);margin-top:10px;font-weight:500}
+  .phase label.inp input{
+    display:block;width:100%;margin-top:5px;height:40px;border-radius:12px;border:1.5px solid var(--line);
+    padding:0 12px;font:inherit;font-size:17px;font-weight:700;color:var(--navy);
+  }
+  .phase label.inp input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,122,26,.15)}
+  .link{background:none;border:0;padding:0;font:inherit;color:var(--royal);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:13px;margin-top:8px}
+
+  .final{margin-top:18px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+  @media (max-width:800px){.final{grid-template-columns:1fr}}
+  .final-main{
+    background:linear-gradient(135deg,var(--royal-dark),var(--royal));color:var(--white);padding:24px;border:0;position:relative;overflow:hidden
+  }
+  .final-main::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,122,26,.28)}
+  .final-main .lbl{font-size:13px;letter-spacing:1px;text-transform:uppercase;font-weight:600;opacity:.85}
+  .final-main .val{font-size:56px;font-weight:800;letter-spacing:-1.5px;margin:6px 0}
+  .final-main .formula{font-size:14px;opacity:.9;line-height:1.6;position:relative;z-index:1}
+  .final-main .formula code{background:rgba(255,255,255,.14);padding:2px 7px;border-radius:6px;font-family:inherit}
+  .secured{margin-top:14px;position:relative;z-index:1}
+  .secured .bar{height:10px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;display:flex}
+  .secured .bar i{display:block;height:100%}
+  .secured .bar .a{background:var(--white)}
+  .secured .bar .b{background:var(--orange)}
+  .secured .legend{display:flex;gap:16px;font-size:12.5px;margin-top:8px;opacity:.9;flex-wrap:wrap}
+  .secured .legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  .secured .legend .la::before{background:var(--white)}
+  .secured .legend .lb::before{background:var(--orange)}
+
+  .goal{padding:22px}
+  .goal h3{margin:0 0 4px;font-size:18px}
+  .goal p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+  .goal .row{display:flex;gap:10px;margin-top:14px}
+  .goal input{flex:1;height:44px;border-radius:12px;border:1.5px solid var(--line);padding:0 14px;font:inherit;font-size:18px;font-weight:700}
+  .goal input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,122,26,.15)}
+  .goal-out{margin-top:14px;padding:14px;border-radius:12px;background:var(--bg);font-size:14.5px;line-height:1.55}
+  .goal-out b{color:var(--royal)}
+  .goal-out .warn{color:#B42318;font-weight:600}
+  .goal-out .ok{color:#067647;font-weight:600}
+
+  /* ---------- RULES ---------- */
+  .rules{margin-top:22px;padding:22px}
+  .rules h2{margin:0 0 14px;font-size:20px}
+  .rules-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media (max-width:700px){.rules-grid{grid-template-columns:1fr}}
+  .rule{background:var(--bg);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55;color:#2A3558}
+  .rule h4{margin:0 0 6px;font-size:14.5px;color:var(--royal);display:flex;align-items:center;gap:8px}
+  .rule h4::before{content:"";width:6px;height:18px;border-radius:3px;background:var(--orange)}
+  table.vals{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+  table.vals th,table.vals td{padding:7px 6px;text-align:left;border-bottom:1px solid var(--line)}
+  table.vals th{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:600}
+  table.vals td:not(:first-child),table.vals th:not(:first-child){text-align:right}
+
+  .mbar{display:none}
+  @media (max-width:900px){
+    body.has-mbar{padding-bottom:78px}
+    .mbar{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:20;border-radius:16px;
+      background:linear-gradient(135deg,var(--royal-dark),var(--royal));color:var(--white);
+      padding:12px 16px;align-items:center;justify-content:space-between;gap:12px;
+      box-shadow:0 12px 30px -8px rgba(19,44,143,.55);
+    }
+    body.has-mbar .mbar{display:flex}
+    .mbar small{display:block;font-size:12px;opacity:.85;font-weight:500}
+    .mbar strong{font-size:26px;font-weight:800;letter-spacing:-.5px}
+    .mbar .pill{background:var(--orange);border-radius:10px;padding:6px 10px;font-weight:700;font-size:13px}
+  }
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 34px}
+  footer img{height:26px;opacity:.85;display:block;margin:0 auto 10px}
+
+  @media print{
+    header{padding-bottom:30px}
+    main{margin-top:0}
+    .tabs,.toolbar,.btn{display:none!important}
+    .panel{display:block!important}
+    .card{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo" src="assets/logo-branco.png" alt="Maximus Centro de Ensino">
+      <span class="badge"><i></i> UPE · SSA · Triênio 2025/2027</span>
+    </div>
+    <div class="hero">
+      <h1>Calculadora de notas do <span>SSA</span></h1>
+      <p>Digite quantas questões você acertou em cada área da prova oficial e veja sua nota no SSA 1 e no SSA 2, calculada pelas regras do manual da UPE.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="ssa1" role="tab"><span class="dot"></span>SSA 1</button>
+      <button class="tab" data-tab="ssa2" role="tab"><span class="dot"></span>SSA 2</button>
+      <button class="tab" data-tab="escore" role="tab"><span class="dot"></span>Escore final</button>
+    </nav>
+
+    <!-- SSA 1 -->
+    <section class="panel active" id="panel-ssa1"></section>
+    <!-- SSA 2 -->
+    <section class="panel" id="panel-ssa2"></section>
+
+    <!-- ESCORE -->
+    <section class="panel" id="panel-escore">
+      <div class="score-grid">
+        <div class="card phase">
+          <div class="tag">1ª fase · SSA 1 (2025)</div>
+          <div class="big" id="sc-ssa1">0,00</div>
+          <span class="w">Peso 3</span>
+          <div class="contrib">Vale <b id="sc-ssa1-c">0,00</b> pontos no escore</div>
+          <button class="link" data-goto="ssa1">Editar acertos do SSA 1 →</button>
+        </div>
+        <div class="card phase">
+          <div class="tag">2ª fase · SSA 2 (2026)</div>
+          <div class="big" id="sc-ssa2">0,00</div>
+          <span class="w">Peso 3</span>
+          <div class="contrib">Vale <b id="sc-ssa2-c">0,00</b> pontos no escore</div>
+          <button class="link" data-goto="ssa2">Editar acertos do SSA 2 →</button>
+        </div>
+        <div class="card phase p3">
+          <div class="tag">3ª fase · SSA 3 (2027): simulação</div>
+          <label class="inp">Média das 4 áreas (0 a 100)
+            <input type="number" id="ssa3-media" min="0" max="100" step="0.01" placeholder="ex.: 65">
+          </label>
+          <label class="inp">Redação (0 a 10)
+            <input type="number" id="ssa3-red" min="0" max="10" step="0.01" placeholder="ex.: 7,5">
+          </label>
+          <div class="contrib">Nota SSA 3: <b id="sc-ssa3">–</b> · peso 4 · <b id="sc-ssa3-c">–</b> no escore</div>
+        </div>
+      </div>
+
+      <div class="final">
+        <div class="card final-main">
+          <div class="lbl" id="final-lbl">Escore parcial (SSA 1 + SSA 2)</div>
+          <div class="val" id="final-val">0,00</div>
+          <div class="formula">
+            Escore final = <code>(3 × SSA1 + 3 × SSA2 + 4 × SSA3) ÷ 10</code><br>
+            SSA 3 = <code>0,75 × média das áreas + 0,25 × (redação × 10)</code>
+          </div>
+          <div class="secured">
+            <div class="bar"><i class="a" id="bar-a" style="width:0%"></i><i class="b" id="bar-b" style="width:0%"></i></div>
+            <div class="legend">
+              <span class="la" id="leg-a">Garantido no SSA 1 + SSA 2: 0,00 de 60</span>
+              <span class="lb" id="leg-b">SSA 3: até 40</span>
+            </div>
+          </div>
+        </div>
+        <div class="card goal">
+          <h3>🎯 Qual nota preciso no SSA 3?</h3>
+          <p>Digite o escore final que você quer alcançar, como a nota de corte do curso que você quer.</p>
+          <div class="row">
+            <input type="number" id="meta" min="0" max="100" step="0.01" placeholder="Escore desejado, ex.: 75">
+          </div>
+          <div class="goal-out" id="goal-out">Preencha o escore desejado para ver a nota necessária no SSA 3.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RULES -->
+    <section class="card rules">
+      <h2>Como a UPE calcula a nota</h2>
+      <div class="rules-grid">
+        <div class="rule">
+          <h4>Cada área vale de 0 a 100 pontos</h4>
+          A prova tem 90 questões: <b>23 de Linguagens</b> e <b>22 de Ciências Humanas</b> no 1º dia, e <b>22 de Matemática</b> e <b>23 de Ciências da Natureza</b> no 2º dia. Todas as questões de uma área valem o mesmo, e a primeira questão que você acerta vale um pouco mais para fechar 100 pontos.
+          <table class="vals">
+            <thead><tr><th>Área</th><th>1º acerto</th><th>Demais</th></tr></thead>
+            <tbody>
+              <tr><td>Linguagens · Natureza (23)</td><td>4,52</td><td>4,34</td></tr>
+              <tr><td>Matemática · Humanas (22)</td><td>4,66</td><td>4,54</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rule">
+          <h4>Nota da fase</h4>
+          A nota do SSA 1 e do SSA 2 é a <b>média aritmética simples</b> dos pontos das 4 áreas (de 0 a 100). Os arredondamentos usam 2 casas decimais: se o algarismo seguinte for 5 ou mais, a casa anterior sobe 1 (Anexo VI do manual).
+        </div>
+        <div class="rule">
+          <h4>Questões anuladas</h4>
+          Se uma questão for anulada depois dos recursos, os pontos dela vão para todos os candidatos. Na calculadora, <b>conte a questão anulada como acerto</b>.
+        </div>
+        <div class="rule">
+          <h4>Escore final (classificação no SSA 3)</h4>
+          A classificação só acontece na 3ª fase: <b>SSA 1 tem peso 3, SSA 2 tem peso 3 e SSA 3 tem peso 4</b>. Para não ser reprovado, você precisa ter ao menos 1 acerto em cada área do SSA 3, pelo menos 2 pontos na redação e pelo menos 20% da maior pontuação do seu curso.
+        </div>
+      </div>
+      <div class="note" style="margin:16px 0 0">
+        <b>Atenção:</b> esta é uma ferramenta de simulação feita a partir do Manual do SSA 2 (Triênio 2025/2027, atualizado em 27/10/2026). A nota oficial é a que a UPE divulga, que usa o gabarito definitivo.
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="mbar" id="mbar"><div><small id="mbar-lbl">Nota SSA 1</small><strong id="mbar-val">0,00</strong></div><span class="pill" id="mbar-pill">0 / 90 acertos</span></div>
+
+<footer>
+  <img src="assets/logo-azul.png" alt="Maximus Centro de Ensino">
+  Maximus Centro de Ensino · Calculadora SSA UPE
+</footer>
+
+<script>
+(() => {
+  const AREAS = [
+    { id:'lgg', nome:'Linguagens e suas Tecnologias', curto:'Linguagens', n:23, dia:1, sub:'Português, Literatura, Inglês/Espanhol, Artes e Ed. Física' },
+    { id:'ch',  nome:'Ciências Humanas e Sociais Aplicadas', curto:'Humanas', n:22, dia:1, sub:'História, Geografia, Filosofia e Sociologia' },
+    { id:'mat', nome:'Matemática e suas Tecnologias', curto:'Matemática', n:22, dia:2, sub:'Matemática' },
+    { id:'cn',  nome:'Ciências da Natureza e suas Tecnologias', curto:'Natureza', n:23, dia:2, sub:'Física, Química e Biologia' },
+  ];
+  const KEY = 'maximus-ssa-calc-v1';
+  const defaults = () => ({
+    ssa1:{ hits:{lgg:0,ch:0,mat:0,cn:0}, n:{lgg:23,ch:22,mat:22,cn:23} },
+    ssa2:{ hits:{lgg:0,ch:0,mat:0,cn:0}, n:{lgg:23,ch:22,mat:22,cn:23} },
+    ssa3:{ media:'', red:'' }, meta:'', tab:'ssa1'
+  });
+  let state;
+  try { state = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY)||'{}')); } catch(e){ state = defaults(); }
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
+
+  /* ---------- Cálculo (em centésimos, para evitar erro de ponto flutuante) ---------- */
+  // Valor-base por questão = 100/n truncado em 2 casas; a 1ª questão acertada fecha os 100 pontos.
+  // n=23 → 4,34 e 4,52 | n=22 → 4,54 e 4,66 (itens 12.1.1 e 12.1.2 do manual)
+  const valores = n => { const v = Math.floor(10000 / n); return { v, bonus: 10000 - (n-1)*v }; };
+  const pontosArea = (k, n) => { if (k<=0) return 0; const {v,bonus} = valores(n); return (Math.min(k,n)-1)*v + bonus; };
+  // divisão com arredondamento "meio para cima" (Anexo VI)
+  const divHalfUp = (a, b) => Math.floor((2*a + b) / (2*b));
+  const fmt = c => (c/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const fmtN = x => x.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const parse = s => { if (s===''||s==null) return null; const x = parseFloat(String(s).replace(',','.')); return isNaN(x)?null:x; };
+
+  function notaFase(key){
+    const s = state[key]; let soma = 0, acertos = 0, total = 0; const porArea = {};
+    AREAS.forEach(a => { const n = s.n[a.id]; const k = Math.min(s.hits[a.id]||0, n); const p = pontosArea(k, n);
+      porArea[a.id] = p; soma += p; acertos += k; total += n; });
+    return { soma, media: divHalfUp(soma, 4), acertos, total, porArea };
+  }
+
+  /* ---------- Render dos painéis SSA ---------- */
+  const CIRC = 2*Math.PI*80;
+  function buildPanel(key){
+    const el = document.getElementById('panel-'+key);
+    const titulo = key==='ssa1' ? 'SSA 1 · 1ª fase (2025)' : 'SSA 2 · 2ª fase (2026)';
+    const dia = d => AREAS.filter(a=>a.dia===d).map(a => `
+      <div class="area" data-area="${a.id}">
+        <div class="area-head">
+          <div><div class="area-name">${a.curto}</div><div class="area-sub">${a.sub}</div></div>
+          <div class="area-pts"><span data-pts>0,00</span><small>de 100 pts</small></div>
+        </div>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Menos um acerto">−</button>
+          <input type="number" inputmode="numeric" min="0" data-hits aria-label="Acertos em ${a.nome}">
+          <button type="button" data-step="1" aria-label="Mais um acerto">+</button>
+          <span class="of">de <span data-n></span></span>
+        </div>
+        <input type="range" min="0" data-range aria-label="Acertos em ${a.nome}">
+        <div class="area-foot"><span>1º acerto: <b data-bonus></b></span><span>demais: <b data-v></b></span></div>
+      </div>`).join('');
+
+    el.innerHTML = `
+      <div class="grid">
+        <div class="card">
+          <div class="day"><div class="day-title"><b>1º dia</b> Linguagens + Ciências Humanas</div><div class="areas">${dia(1)}</div></div>
+          <div class="day"><div class="day-title"><b>2º dia</b> Matemática + Ciências da Natureza</div><div class="areas">${dia(2)}</div></div>
+          ${key==='ssa1' ? `
+          <details class="cfg">
+            <summary>Ajustar o número de questões do SSA 1</summary>
+            <p style="margin:10px 0 0;line-height:1.5">O manual enviado é o do SSA 2. Usamos aqui a mesma estrutura do triênio 2025/2027 (23 · 22 · 22 · 23 questões). Se a sua prova do SSA 1 teve outra quantidade, ajuste abaixo e o valor de cada questão será recalculado automaticamente.</p>
+            <div class="cfg-grid">${AREAS.map(a=>`<label>${a.curto}<input type="number" min="1" max="60" data-cfg="${a.id}"></label>`).join('')}</div>
+          </details>` : ''}
+          <div class="toolbar">
+            <button class="btn btn-ghost" data-action="zero">Zerar</button>
+            <button class="btn btn-ghost" data-action="max">Gabaritar</button>
+            <span class="spacer"></span>
+            <button class="btn btn-orange" data-action="next">${key==='ssa1'?'Ir para o SSA 2 →':'Ver escore final →'}</button>
+          </div>
+        </div>
+        <aside class="card result">
+          <div class="result-top">
+            <div class="result-label">Nota ${titulo}</div>
+            <div class="gauge">
+              <svg viewBox="0 0 200 200"><circle class="track" cx="100" cy="100" r="80" fill="none" stroke-width="16"/>
+              <circle class="fill" data-gauge cx="100" cy="100" r="80" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}"/></svg>
+              <div class="gauge-val"><strong data-nota>0,00</strong><span>de 100</span></div>
+            </div>
+          </div>
+          <div class="result-body">
+            <div class="kv"><span>Acertos totais</span><b data-acertos>0 / 90</b></div>
+            <div class="kv"><span>Soma das 4 áreas</span><b data-soma>0,00 / 400</b></div>
+            <div class="kv"><span>Peso no escore final</span><b class="orange">3 (vale <span data-contrib>0,00</span> pts)</b></div>
+            <div class="mini-bars">${AREAS.map(a=>`<div class="mb-row"><span>${a.curto}</span><div class="mb-track"><div class="mb-fill" data-bar="${a.id}"></div></div><em data-barv="${a.id}">0</em></div>`).join('')}</div>
+          </div>
+        </aside>
+      </div>`;
+
+    // eventos
+    el.querySelectorAll('.area').forEach(box => {
+      const id = box.dataset.area;
+      const set = v => { const n = state[key].n[id]; v = Math.max(0, Math.min(n, Math.round(Number(v)||0))); state[key].hits[id] = v; update(); };
+      box.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => set((state[key].hits[id]||0) + Number(b.dataset.step))));
+      box.querySelector('[data-range]').addEventListener('input', e => set(e.target.value));
+      const inp = box.querySelector('[data-hits]');
+      inp.addEventListener('input', e => { if (e.target.value==='') return; set(e.target.value); });
+      inp.addEventListener('blur', () => update());
+      inp.addEventListener('focus', e => e.target.select());
+    });
+    el.querySelectorAll('[data-cfg]').forEach(inp => inp.addEventListener('change', e => {
+      const id = e.target.dataset.cfg; let n = Math.round(Number(e.target.value)); if (!(n>=1)) n = AREAS.find(a=>a.id===id).n;
+      state[key].n[id] = Math.min(60,n); state[key].hits[id] = Math.min(state[key].hits[id], state[key].n[id]); update();
+    }));
+    el.querySelector('[data-action=zero]').addEventListener('click', () => { AREAS.forEach(a=>state[key].hits[a.id]=0); update(); });
+    el.querySelector('[data-action=max]').addEventListener('click', () => { AREAS.forEach(a=>state[key].hits[a.id]=state[key].n[a.id]); update(); });
+    el.querySelector('[data-action=next]').addEventListener('click', () => go(key==='ssa1'?'ssa2':'escore'));
+  }
+
+  function renderPanel(key){
+    const el = document.getElementById('panel-'+key); const r = notaFase(key); const s = state[key];
+    el.querySelectorAll('.area').forEach(box => {
+      const id = box.dataset.area, n = s.n[id], k = s.hits[id]||0, {v,bonus} = valores(n);
+      const inp = box.querySelector('[data-hits]');
+      if (document.activeElement !== inp || Number(inp.value)!==k) inp.value = k;
+      inp.max = n;
+      const rg = box.querySelector('[data-range]'); rg.max = n; rg.value = k; rg.style.setProperty('--p', (k/n*100)+'%');
+      box.querySelector('[data-n]').textContent = n;
+      box.querySelector('[data-pts]').textContent = fmt(r.porArea[id]);
+      box.querySelector('[data-bonus]').textContent = fmt(bonus);
+      box.querySelector('[data-v]').textContent = fmt(v);
+    });
+    el.querySelectorAll('[data-cfg]').forEach(i => { if (document.activeElement!==i) i.value = s.n[i.dataset.cfg]; });
+    el.querySelector('[data-nota]').textContent = fmt(r.media);
+    el.querySelector('[data-gauge]').style.strokeDashoffset = CIRC * (1 - r.media/10000);
+    el.querySelector('[data-acertos]').textContent = `${r.acertos} / ${r.total}`;
+    el.querySelector('[data-soma]').textContent = `${fmt(r.soma)} / 400`;
+    el.querySelector('[data-contrib]').textContent = fmt(divHalfUp(r.media*3, 10));
+    AREAS.forEach(a => {
+      el.querySelector(`[data-bar="${a.id}"]`).style.width = (r.porArea[a.id]/100)+'%';
+      el.querySelector(`[data-barv="${a.id}"]`).textContent = fmtN(r.porArea[a.id]/100).replace(/,00$/,'');
+    });
+    return r;
+  }
+
+  /* ---------- Escore ---------- */
+  const $ = id => document.getElementById(id);
+  function renderEscore(r1, r2){
+    const s1 = r1.media/100, s2 = r2.media/100;
+    $('sc-ssa1').textContent = fmtN(s1); $('sc-ssa2').textContent = fmtN(s2);
+    const c1 = 0.3*s1, c2 = 0.3*s2;
+    $('sc-ssa1-c').textContent = fmtN(c1); $('sc-ssa2-c').textContent = fmtN(c2);
+
+    const media = parse(state.ssa3.media), red = parse(state.ssa3.red);
+    let s3 = null;
+    if (media!==null && red!==null){
+      const m = Math.max(0,Math.min(100,media)), rr = Math.max(0,Math.min(10,red));
+      s3 = Math.round((0.75*m + 0.25*rr*10)*100)/100;
+    }
+    $('sc-ssa3').textContent = s3===null ? '–' : fmtN(s3);
+    $('sc-ssa3-c').textContent = s3===null ? '–' : fmtN(0.4*s3);
+
+    const garantido = c1 + c2;
+    if (s3===null){
+      $('final-lbl').textContent = 'Escore parcial garantido (SSA 1 + SSA 2)';
+      $('final-val').textContent = fmtN(garantido);
+      $('bar-a').style.width = garantido+'%'; $('bar-b').style.width = '0%';
+      $('leg-b').textContent = 'SSA 3: até 40 pontos em jogo';
+    } else {
+      const fin = Math.round((3*s1 + 3*s2 + 4*s3)*10)/100;
+      $('final-lbl').textContent = 'Escore final simulado';
+      $('final-val').textContent = fmtN(fin);
+      $('bar-a').style.width = garantido+'%'; $('bar-b').style.width = (0.4*s3)+'%';
+      $('leg-b').textContent = `SSA 3: ${fmtN(0.4*s3)} de 40`;
+    }
+    $('leg-a').textContent = `SSA 1 + SSA 2: ${fmtN(garantido)} de 60`;
+
+    // Meta
+    const meta = parse(state.meta), out = $('goal-out');
+    if (meta===null){ out.innerHTML = 'Preencha o escore desejado para ver a nota necessária no SSA 3.'; return; }
+    const need = (10*meta - 3*s1 - 3*s2)/4;
+    if (need > 100){
+      out.innerHTML = `<span class="warn">Com essas notas, não dá para chegar a ${fmtN(meta)}.</span> Mesmo tirando 100 no SSA 3, o escore máximo seria <b>${fmtN(garantido+40)}</b>.`;
+    } else if (need <= 0){
+      out.innerHTML = `<span class="ok">Você já garantiu esse escore com o SSA 1 e o SSA 2!</span> Lembre-se de que no SSA 3 é preciso acertar ao menos 1 questão em cada área e tirar pelo menos 2 na redação.`;
+    } else {
+      let extra = '';
+      if (red!==null){
+        const rr = Math.max(0,Math.min(10,red));
+        const mediaNec = (need - 2.5*rr)/0.75;
+        extra = mediaNec > 100
+          ? `<br>Com redação ${fmtN(rr)}, nem 100 de média nas áreas bastaria. Você precisaria de uma redação melhor.`
+          : `<br>Com redação <b>${fmtN(rr)}</b>, você precisa de média <b>${fmtN(Math.max(0,mediaNec))}</b> nas 4 áreas do SSA 3.`;
+      } else {
+        extra = `<br>Preencha a redação no card do SSA 3 para saber a média necessária nas áreas.`;
+      }
+      out.innerHTML = `Para chegar a <b>${fmtN(meta)}</b>, você precisa tirar <b>${fmtN(Math.ceil(need*100)/100)}</b> no SSA 3.${extra}`;
+    }
+  }
+
+  function update(){
+    const r1 = renderPanel('ssa1'), r2 = renderPanel('ssa2');
+    renderEscore(r1, r2); save();
+    const cur = state.tab==='ssa2' ? r2 : r1;
+    $('mbar-lbl').textContent = state.tab==='ssa2' ? 'Nota SSA 2' : 'Nota SSA 1';
+    $('mbar-val').textContent = fmt(cur.media);
+    $('mbar-pill').textContent = `${cur.acertos} / ${cur.total} acertos`;
+  }
+
+  /* ---------- Abas ---------- */
+  function go(tab){
+    state.tab = tab; save();
+    document.body.classList.toggle('has-mbar', tab!=='escore');
+    if (typeof update==='function' && document.getElementById('mbar-val')) { update(); }
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab===tab));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id==='panel-'+tab));
+    const tabs = document.querySelector('.tabs'); const top = tabs.getBoundingClientRect().top + scrollY - 12;
+    if (scrollY > top) scrollTo({top, behavior:'smooth'});
+  }
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.tab)));
+  document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => go(b.dataset.goto)));
+
+  buildPanel('ssa1'); buildPanel('ssa2');
+  $('ssa3-media').value = state.ssa3.media; $('ssa3-red').value = state.ssa3.red; $('meta').value = state.meta;
+  $('ssa3-media').addEventListener('input', e => { state.ssa3.media = e.target.value; update(); });
+  $('ssa3-red').addEventListener('input', e => { state.ssa3.red = e.target.value; update(); });
+  $('meta').addEventListener('input', e => { state.meta = e.target.value; update(); });
+  update(); go(state.tab || 'ssa1');
+})();
+</script>
+</body>
+</html>
